@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, formalization, or verification suite, please cite it as below."
+type: software
+title: "A Complete Characterization of Differentially Special δ-Novikov Algebras and Koszulity of Their Operads"
+authors:
+  - family-names: Liu
+    given-names: Gaoli
+    orcid: "https://orcid.org/0009-0006-0107-736X"
+    affiliation: "Shanghai University of Finance and Economics"
+    email: "heins001@qq.com"
+version: "1.0.0"
+date-released: "2026-12-18"
+repository-code: "https://github.com/He1ns/delta-novikov-differential-specialness"
+license: MIT
+keywords:
+  - "delta-Novikov algebra"
+  - "delta-derivation"
+  - "differential embedding"
+  - "operad"
+  - "Koszulity"
+  - "Lean 4"

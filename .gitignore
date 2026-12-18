@@ -1,0 +1,17 @@
+# Lean / Lake build artifacts
+.lake/
+*.olean
+
+# Python
+__pycache__/
+
+# LaTeX build artifacts
+*.aux
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+
+# Keep the tracked verification logs
+!logs/*.log

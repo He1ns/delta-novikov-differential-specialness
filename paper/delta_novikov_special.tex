@@ -1,0 +1,578 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,array,longtable}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Alg}{Alg}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\LT}{LT}
+\DeclareMathOperator{\ch}{char}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Spec}{\mathbf{Spec}}
+\newcommand{\Nov}{\mathbf{Nov}}
+\newcommand{\NAP}{\mathbf{NAP}}
+\newcommand{\LieAdm}{\mathbf{LieAdm}}
+\newcommand{\Assoc}{\mathbf{Assoc}}
+\newcommand{\Vzero}{\mathcal{V}_0}
+\newcommand{\Wdelta}{\mathcal{W}_\delta}
+
+\title[Differentially Special $\delta$-Novikov Algebras]{A Complete Characterization of Differentially Special $\delta$-Novikov Algebras and Koszulity of Their Operads}
+
+\author{Gaoli Liu}
+\thanks{ORCID: 0009-0006-0107-736X.}
+\address{Shanghai University of Finance and Economics}
+\email{heins001@qq.com}
+\date{December 2026}
+
+\subjclass[2020]{Primary 17A30, 17D25; Secondary 18M70, 16W25}
+\keywords{$\delta$-Novikov algebra, $\delta$-derivation, differential embedding, special identity, operad, Koszulity, shuffle Gr\"obner basis}
+
+\begin{document}
+
+\begin{abstract}
+Let $\F$ be an arbitrary field (including $\ch\F = 2$) and let $\delta \in \F \setminus \{1\}$. We completely resolve the embedding problem posed by Kaygorodov for left $\delta$-Novikov algebras: a left $\delta$-Novikov algebra $(N,\circ)$ embeds into the derived algebra $A_\varphi = (A,\circ_\varphi)$ of a commutative associative $\F$-algebra $A$ equipped with a $\delta$-derivation $\varphi$ (via $x \circ_\varphi y = x\varphi(y)$) if and only if, in addition to the defining $\delta$-Novikov identities, $N$ satisfies the single additional identity
+\[
+x \circ (y \circ z) = 2\delta\,(x \circ y) \circ z.
+\]
+Moreover, every finite-dimensional algebra satisfying this criterion embeds into a finite-dimensional commutative associative $\delta$-differential algebra. We provide explicit enveloping constructions across all three parameter regimes: a Nagata split-null extension of dimension at most $\lfloor n^2/4 \rfloor + n$ for $\delta = 0$, a canonical polarized extension of dimension at most $2n-1$ for $2\delta = 1$ ($\ch\F \neq 2$), and a denominator-$2$-free $10$-summand filtered envelope over $\Z[\delta,\delta^{-1}]$ for $\delta \notin \{0,1\}$ with $2\delta \neq 1$. As a consequence, we answer Kaygorodov's open question in full: the necessary identities of his Theorem~10 are sufficient if and only if $\delta = 0$; minimal counterexamples have dimension $2$ for $\delta = 1/2$ and dimension $3$ for general $\delta$. We also audit all complex $3$-dimensional $\delta$-Novikov algebras for $\delta \notin \{0,1\}$. Finally, in sharp contrast to the non-Koszulity of the full $\delta$-Novikov operad $\Nov_\delta$, we give a unified self-contained proof via Dotsenko--Khoroshkin shuffle Gr\"obner bases that the binary quadratic operad $\Spec_\delta$ governing differentially special $\delta$-Novikov algebras is Koszul for every $\delta \neq 1$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Classical Novikov algebras (also called Gelfand--Dorfman--Novikov algebras) are defined by left-symmetry and right-commutativity:
+\[
+(xy)z - x(yz) = (yx)z - y(xz), \qquad (xy)z = (xz)y.
+\]
+The canonical source of Novikov algebras is a commutative associative algebra $(A,\cdot)$ equipped with a derivation $D$, endowed with the derived product $x \circ_D y = x D(y)$. By a theorem of Bokut, Chen, and Zhang \cite{BCZ17}, every Novikov algebra over a field of characteristic $0$ embeds into such a differential algebra $A_D$.
+
+To interpolate continuously between Novikov algebras ($\delta=1$) and bicommutative algebras ($\delta=0$), Kaygorodov \cite{Kay26} introduced the variety of \emph{left $\delta$-Novikov algebras} over a field $\F$ for a scalar $\delta \in \F$, defined by the identities
+\begin{align}
+\delta(x \circ y) \circ z - x \circ (y \circ z) &= \delta(y \circ x) \circ z - y \circ (x \circ z), \label{eq:dls} \\
+(x \circ y) \circ z &= (x \circ z) \circ y. \label{eq:rc}
+\end{align}
+A linear map $\varphi : A \to A$ on a commutative associative $\F$-algebra $(A,\cdot)$ is a \emph{$\delta$-derivation} if
+\begin{equation}\label{eq:dder}
+\varphi(xy) = \delta\big(\varphi(x)y + x\varphi(y)\big) \qquad (\forall x,y \in A).
+\end{equation}
+Endowing $A$ with the derived product $x \circ_\varphi y := x\varphi(y)$ yields a left $\delta$-Novikov algebra $A_\varphi$ \cite{Kay26}. Following standard terminology in nonassociative algebra, we call a left $\delta$-Novikov algebra $N$ \emph{differentially special} if there exists an injective algebra homomorphism $N \hookrightarrow A_\varphi$ for some commutative associative $\F$-algebra $A$ with a $\delta$-derivation $\varphi$.
+
+Kaygorodov \cite[Theorem~10 and Proposition~12]{Kay26} showed that the unconditional embedding theorem breaks down as soon as $\delta \neq 1$. Specifically, every algebra $A_\varphi$ satisfies:
+\begin{itemize}
+    \item $A_\varphi^4 = 0$ if $\delta \notin \{0,1/2,1\}$ (in $\ch\F = 2$, this reads $\delta \notin \{0,1\}$);
+    \item $x \circ (y \circ z) = 0$ ($2$-step left nilpotency) if $\delta = 0$;
+    \item $A_\varphi \in \Vzero$ (where $\Vzero$ is the subvariety of bicommutative algebras defined by $(xy)z = (yx)z = (xz)y$ and $x(yz) = y(xz)$) if $\delta = 1/2$ and $\ch\F \neq 2$.
+\end{itemize}
+Using these obstructions, he exhibited $2$-dimensional non-embeddable algebras ($\mathbf{N}_{06}$ for $\delta \neq 1/2$ and $\mathbf{N}_{07}^{1/2}$ for $\delta = 1/2$) and raised the following open question \cite{Kay26}:
+\begin{quote}
+\emph{Let $\delta \neq 1$. Which $\delta$-Novikov algebras can be embedded into a commutative associative algebra with a $\delta$-derivation? Is every $\delta$-Novikov algebra satisfying the identities of $A_\varphi$ given in Theorem~10 embeddable?}
+\end{quote}
+
+The present paper resolves this question completely over an arbitrary field $\F$ (including $\ch\F = 2$), establishes finite-dimensional enveloping theorems in all regimes, audits the low-dimensional classifications, and determines the Koszulity of the resulting special operads.
+
+\begin{theorem}[Unified Characterization]\label{thm:main}
+Let $\F$ be an arbitrary field, $\delta \in \F \setminus \{1\}$, and $(N,\circ)$ a left $\delta$-Novikov algebra over $\F$. The following conditions are equivalent:
+\begin{enumerate}
+    \item $N$ is differentially special, i.e., $N$ embeds into $A_\varphi$ for some commutative associative $\F$-algebra $A$ with a $\delta$-derivation $\varphi$;
+    \item $N$ satisfies the single additional cubic polynomial identity
+    \begin{equation}\label{eq:dagger}
+    x \circ (y \circ z) = 2\delta\,(x \circ y) \circ z \qquad (\forall x,y,z \in N);
+    \end{equation}
+    \item according to $\delta$ and $\ch\F$, $(N,\circ)$ satisfies the cubic identities in Table~\ref{tab:regimes}.
+\end{enumerate}
+Furthermore, if $\dim_\F N = n < \infty$, then the embedding in \textup{(1)} can be realized in a finite-dimensional commutative associative $\delta$-differential algebra $A$ obeying the dimension bounds in Table~\ref{tab:regimes}.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{The three regimes of differentially special left $\delta$-Novikov algebras ($\delta \neq 1$).}\label{tab:regimes}
+\renewcommand{\arraystretch}{1.25}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Regime & Condition on $\delta,\F$ & Defining cubic identities & Finite-dim.\ envelope bound \\
+\midrule
+Branch I & $\delta = 0$, arbitrary $\ch\F$ & $(xy)z = (xz)y,\; x(yz) = 0$ & $\lfloor n^2/4 \rfloor + n$ ($n \ge 1$) \\
+Branch II & $2\delta = 1$ ($\ch\F \neq 2$) & $(xy)z = (yx)z = (xz)y = x(yz)$ & $2n - 1$ ($n \ge 1$) \\
+Branch III & $\delta \notin \{0,1\},\; 2\delta \neq 1$ & $(xy)z = (yx)z = (xz)y,\; x(yz) = 2\delta(xy)z$ & $p^2 + 4p + 2q + 3r$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+In Table~\ref{tab:regimes} for Branch~III, $p = \dim(N/N^2)$, $q = \dim(N^2/N^3)$, and $r = \dim N^3$; in characteristic $2$, Branch~II is vacuous and Branch~III covers all $\delta \in \F \setminus \{0,1\}$, where \eqref{eq:dagger} simplifies to $x(yz) = 0$ while $(xy)z$ need not vanish.
+
+\begin{corollary}[Resolution of Kaygorodov's Open Question]\label{cor:open}
+Let $\delta \in \F \setminus \{1\}$.
+\begin{enumerate}
+    \item For $\delta = 0$, the answer is \textbf{yes}: every $2$-step left nilpotent bicommutative algebra is differentially special.
+    \item For $\delta = 1/2$ ($\ch\F \neq 2$), the answer is \textbf{no}, and the minimal dimension of a counterexample is $2$: the algebra $\mathbf{N}_{04}$ ($e_1 \circ e_2 = e_2$, \cite[Example~4]{Kay26}) lies in $\Vzero$ but fails associativity.
+    \item For $\delta \notin \{0,1\}$ with $2\delta \neq 1$, the answer is \textbf{no}, and the minimal dimension of a counterexample is $3$: the commutative associative algebra $A_{06} \cong t\F[t]/(t^4)$ and the non-commutative family $G_{03}^\alpha$ ($\alpha \neq \frac{2\delta+1}{2\delta-1}$) satisfy $N^4 = 0$ yet violate \eqref{eq:dagger}.
+\end{enumerate}
+\end{corollary}
+
+Finally, Kaygorodov \cite[Section~5]{Kay26} proved via the Ginzburg--Kapranov criterion that the full $\delta$-Novikov operad $\Nov_\delta$ is never Koszul. By contrast, passing to the differentially special quotient $\Spec_\delta$ restores Koszulity across the entire parameter line $\delta \neq 1$.
+
+\begin{theorem}[Operadic Koszulity]\label{thm:koszul}
+Over a field $\F$ of characteristic $0$, the binary quadratic symmetric operad $\Spec_\delta$ governing differentially special left $\delta$-Novikov algebras is Koszul for every $\delta \in \F \setminus \{1\}$. Moreover, the associated shuffle operad admits a quadratic Gr\"obner basis over an arbitrary field in Branches~I and~III, and over any field of characteristic $\neq 2$ in Branch~II.
+\end{theorem}
+
+The paper is organized as follows. Section~\ref{sec:nec} proves necessity and the structural consequences of \eqref{eq:dagger}, including a characteristic-free proof that $N^4 = 0$ is automatic in Branch~III. Section~\ref{sec:env} constructs the three explicit finite-dimensional envelopes. Section~\ref{sec:lowdim} proves Corollary~\ref{cor:open}, presents a $4$-dimensional counterexample showing that $N^4 = 0$ does not imply $(xy)z = (yx)z$, and audits the complex $3$-dimensional classification of \cite{AKL26b}. Section~\ref{sec:operad} establishes Theorem~\ref{thm:koszul} and computes the Koszul duals and Hilbert series in all three regimes. Section~\ref{sec:right} states the opposite right $\delta$-Novikov version and mentions open directions.
+
+\medskip
+\noindent\textbf{Independent verification.}
+The equivalence $(1)\Leftrightarrow(2)$ of Theorem~\ref{thm:main} (over arbitrary fields and in arbitrary dimension, across all three regimes), the three branch specialness theorems, and the counterexamples $\mathbf{N}_{04}$, $A_{06}$, and $M_\delta$ together with their structural properties have been formally verified in Lean~4 without unproved placeholders (all audited theorems depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). The finite-dimensional dimension bounds in Theorem~\ref{thm:main} are proved in Section~\ref{sec:env} and checked computationally by the Python script. The script also exhaustively verifies the finite-dimensional envelopes of Section~\ref{sec:env} (including the explicit $21$-dimensional characteristic-$2$ model over $\F_4$), the $3$-dimensional complex audit of Table~\ref{tab:3d-audit} (all $39$ algebras), the quadratic shuffle Gr\"obner bases (checked on the $12$ arity-$3$ and $120$ arity-$4$ shuffle trees) and the Hilbert series of Section~\ref{sec:operad}, and the Koszul-dual functional equations through arity $6$; the run reports $41{,}104$ passed atomic assertions with $0$ failures. The Lean~4 formalization and Python verification script are available as ancillary files with the preprint (and from the author upon request).
+
+\section{Necessity and Structural Reduction}\label{sec:nec}
+
+Throughout, we suppress $\circ$ when no confusion with the associative product of $A$ can arise.
+
+\begin{lemma}[Fundamental Transfer Identity]\label{lem:transfer}
+Let $(A,\cdot)$ be a commutative associative algebra over an arbitrary field $\F$ equipped with a $\delta$-derivation $\varphi$. If $\delta \in \F \setminus \{0,1\}$, then
+\begin{equation}\label{eq:transfer}
+\varphi(x)yz = xy\varphi(z) \qquad (\forall x,y,z \in A).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expanding $\varphi((xy)z)$ and $\varphi(x(yz))$ by \eqref{eq:dder} and using commutativity and associativity of $A$, we obtain
+\begin{align*}
+\varphi\big((xy)z\big) &= \delta^2\varphi(x)yz + \delta^2 x\varphi(y)z + \delta xy\varphi(z), \\
+\varphi\big(x(yz)\big) &= \delta\varphi(x)yz + \delta^2 x\varphi(y)z + \delta^2 xy\varphi(z).
+\end{align*}
+Subtracting yields $(\delta^2 - \delta)\varphi(x)yz = (\delta^2 - \delta)xy\varphi(z)$. Since $\delta \notin \{0,1\}$, we have $\delta(\delta - 1) \neq 0$ in any characteristic, giving \eqref{eq:transfer}.
+\end{proof}
+
+\begin{proposition}[Necessity]\label{prop:nec}
+Let $\F$ be an arbitrary field, $\delta \in \F \setminus \{1\}$, and $(A,\cdot)$ a commutative associative $\F$-algebra with a $\delta$-derivation $\varphi$. Then $A_\varphi$ satisfies \eqref{eq:dagger}.
+\end{proposition}
+
+\begin{proof}
+If $\delta = 0$, then \eqref{eq:dder} gives $\varphi(ab) = 0$ for all $a,b \in A$, hence $x \circ_\varphi (y \circ_\varphi z) = x\varphi(y\varphi(z)) = 0 = 2 \cdot 0 \cdot (x \circ_\varphi y) \circ_\varphi z$.
+
+If $\delta \in \F \setminus \{0,1\}$, applying Lemma~\ref{lem:transfer} to the triple $(y, x, \varphi(z))$ yields $\varphi(y)x\varphi(z) = yx\varphi^2(z)$, so $(x \circ_\varphi y) \circ_\varphi z = x\varphi(y)\varphi(z) = xy\varphi^2(z)$. Therefore,
+\[
+x \circ_\varphi (y \circ_\varphi z) = x\varphi\big(y\varphi(z)\big) = \delta\big(x\varphi(y)\varphi(z) + xy\varphi^2(z)\big) = 2\delta\,xy\varphi^2(z) = 2\delta\,(x \circ_\varphi y) \circ_\varphi z. \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+In the proof of \cite[Theorem~10(4)]{Kay26} for $\delta = 1/2$, both $(x \circ_\varphi y) \circ_\varphi z$ and $x \circ_\varphi (y \circ_\varphi z)$ are already shown to equal $xy\varphi^2(z)$, yet only the symmetry of $xy\varphi^2(z)$ in $(x,y)$ was recorded (yielding $A_\varphi \in \Vzero$). The equality of the two expressions themselves gives associativity $x \circ_\varphi (y \circ_\varphi z) = (x \circ_\varphi y) \circ_\varphi z$, which is missing from \cite[Theorem~10(4)]{Kay26}.
+\end{remark}
+
+\begin{lemma}[Structural Consequences]\label{lem:struct}
+Let $(N,\circ)$ be a left $\delta$-Novikov algebra over an arbitrary field $\F$ satisfying \eqref{eq:dagger}, with $\delta \neq 1$.
+\begin{enumerate}
+    \item If $\delta = 0$, then $N$ is characterized by $(xy)z = (xz)y$ and $x(yz) = 0$.
+    \item If $\delta \neq 0$, then $N$ automatically satisfies left $2$-commutativity $(xy)z = (yx)z$; in particular, $(xy)z$ is totally symmetric in $(x,y,z)$.
+    \item If $2\delta = 1$ (so $\ch\F \neq 2$ and $\delta = 1/2$), then \eqref{eq:dls}, \eqref{eq:rc}, and \eqref{eq:dagger} are equivalent to $N \in \Vzero \cap \Assoc$, which in turn is equivalent to $N$ being associative with $[N,N] \subseteq \Ann(N)$.
+    \item If $\delta \notin \{0,1\}$ and $2\delta \neq 1$, then \eqref{eq:dls}, \eqref{eq:rc}, and \eqref{eq:dagger} define the variety $\Wdelta$ given by $(xy)z = (yx)z = (xz)y$ and $x(yz) = 2\delta(xy)z$, and every algebra $N \in \Wdelta$ automatically satisfies $N^4 = 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Immediate from \eqref{eq:dls}, \eqref{eq:rc}, and \eqref{eq:dagger} at $\delta = 0$.
+
+(2) Substituting \eqref{eq:dagger} into \eqref{eq:dls} yields $-\delta(xy)z = -\delta(yx)z$. Since $\delta \neq 0$, we obtain $(xy)z = (yx)z$. Together with $(xy)z = (xz)y$, the transpositions $(12)$ and $(23)$ generate $S_3$, so $(xy)z$ is totally symmetric in $(x,y,z)$.
+
+(3) When $2\delta = 1$, \eqref{eq:dagger} is associativity $x(yz) = (xy)z$. Combined with total symmetry of $(xy)z$, all twelve triple products of $x,y,z$ coincide, which is precisely $\Vzero \cap \Assoc$. Clearly $[x,y]z = (xy-yx)z = 0$ and $z[x,y] = (zx)y - (zy)x = 0$, so $[N,N] \subseteq \Ann(N)$; conversely, in an associative algebra, $[N,N] \subseteq \Ann(N)$ immediately yields $(xy)z = (yx)z$ and $(xy)z = x(yz) = x(zy) = (xz)y$.
+
+(4) That $\Wdelta$ satisfies \eqref{eq:dls} follows because $\delta(xy)z - x(yz) = -\delta(xy)z$ is symmetric in $x,y$. To prove $N^4 = 0$, let $x,y,z,t \in N$. Applying $S_3$-symmetry of left-normed triple products, left $2$-commutativity with $u = yz, v = x$, and \eqref{eq:dagger}, we compute
+\[
+((xy)z)t = ((yz)x)t = \big(x(yz)\big)t = 2\delta\,((xy)z)t.
+\]
+Thus $(1 - 2\delta)((xy)z)t = 0$. Since $2\delta \neq 1$ (in $\ch\F = 2$, $1 - 2\delta = 1 \neq 0$), we get $((xy)z)t = 0$. Applying \eqref{eq:dagger} recursively eliminates the remaining four parenthesizations:
+\begin{align*}
+(x(yz))t &= 2\delta((xy)z)t = 0, & (xy)(zt) &= 2\delta((xy)z)t = 0, \\
+x((yz)t) &= 2\delta(x(yz))t = 0, & x(y(zt)) &= 2\delta(xy)(zt) = 0. \qedhere
+\end{align*}
+\end{proof}
+
+\section{Explicit Finite-Dimensional Envelopes}\label{sec:env}
+
+We now prove the sufficiency and finite-dimensionality parts of Theorem~\ref{thm:main} separately across the three branches of Table~\ref{tab:regimes}.
+
+\subsection{Branch I: \texorpdfstring{$\delta = 0$}{delta = 0} over an arbitrary field}
+
+\begin{theorem}\label{thm:branch1}
+Let $\F$ be an arbitrary field and $(N,\circ)$ an $\F$-algebra satisfying $(xy)z = (xz)y$ and $x(yz) = 0$. Then $N$ embeds into $A_\varphi$ for a commutative associative $\F$-algebra $A$ with a $0$-derivation $\varphi$. If $1 \le \dim_\F N = n < \infty$, one can choose $\dim_\F A \le \lfloor n^2/4 \rfloor + n$.
+\end{theorem}
+
+\begin{proof}
+For each $y \in N$, define the right multiplication operator $R_y \in \End_\F(N)$ by $R_y(x) := x \circ y$. Right-commutativity $(x \circ y) \circ z = (x \circ z) \circ y$ translates to $R_z R_y = R_y R_z$. Let $B := \Alg_\F\{R_y : y \in N\} \subseteq \End_\F(N)$ be the non-unital associative subalgebra generated by $\{R_y : y \in N\}$. Then $B$ is commutative and associative, and $N$ is naturally a $B$-module via $b \cdot x := b(x)$. Since $x \circ (y \circ z) = 0$, we have $R_{y \circ z} = 0$, i.e., $N^2 \subseteq \ker(y \mapsto R_y)$. Every $b \in B$ is a linear combination of products $R_{y_1} \cdots R_{y_k}$ ($k \ge 1$), so $b(x) \in N^2$ and hence $R_{b(x)} = 0$ for all $b \in B, x \in N$.
+
+Form the Nagata idealization (split-null extension) $A := B \oplus N$ with product and linear map $\varphi : A \to A$ defined by
+\[
+(b_1, x_1) \cdot (b_2, x_2) := \big(b_1 b_2,\; b_1(x_2) + b_2(x_1)\big), \qquad \varphi(b,x) := (R_x, 0).
+\]
+Then $(A,\cdot)$ is commutative and associative. For all $(b_1,x_1), (b_2,x_2) \in A$, since $b_1(x_2) + b_2(x_1) \in N^2 \subseteq \ker(y \mapsto R_y)$, we have
+\[
+\varphi\big((b_1,x_1)\cdot(b_2,x_2)\big) = \big(R_{b_1(x_2)+b_2(x_1)},\; 0\big) = (0,0),
+\]
+so $\varphi$ is a $0$-derivation. The injective linear map $\iota : N \hookrightarrow A$, $\iota(x) := (0,x)$, satisfies $\iota(x) \circ_\varphi \iota(y) = (0,x)\cdot(R_y,0) = (0, R_y(x)) = \iota(x \circ y)$.
+
+Now assume $1 \le \dim_\F N = n < \infty$. If $N^2 = N$, then $R_N = R_{N^2} = 0$, forcing $N^2 = 0$, contradicting $n \ge 1$. Thus $N^2 \subsetneq N$. Because every $b \in B$ has image contained in $N^2$, the identity operator $I_n$ does not belong to $B$, so $B \oplus \F I_n$ is a commutative subalgebra of $\End_\F(N) \cong M_n(\F)$. By the Schur--Jacobson theorem over arbitrary fields \cite{Jac44}, $\dim_\F(B \oplus \F I_n) \le \lfloor n^2/4 \rfloor + 1$, whence $\dim_\F B \le \lfloor n^2/4 \rfloor$ and $\dim_\F A = \dim_\F B + n \le \lfloor n^2/4 \rfloor + n$.
+\end{proof}
+
+\begin{remark}
+The bound $\lfloor n^2/4 \rfloor + n$ is sharp in low dimensions: for the $2$-dimensional non-nilpotent algebra $\mathbf{N}_{03}$ ($e_1 e_2 = e_1$) we get $\dim B = 1, \dim A = 3$; for the $3$-dimensional Jordan-block algebra ($e_1 e_3 = e_1, e_2 e_3 = e_1 + e_2$) we get $\dim B = 2, \dim A = 5$. For $n = 0$, $\dim A = 0$ is trivial.
+\end{remark}
+
+\subsection{Branch II: \texorpdfstring{$2\delta = 1$}{2delta = 1} (\texorpdfstring{$\ch\F \neq 2$}{char F != 2})}
+
+\begin{theorem}\label{thm:branch2}
+Let $\F$ be a field with $\ch\F \neq 2$, and let $(N,\circ) \in \Vzero \cap \Assoc$. Then $N$ embeds into $A_\varphi$ for a commutative associative $\F$-algebra $A$ with a $\tfrac{1}{2}$-derivation $\varphi$. If $1 \le \dim_\F N = n < \infty$, one can choose $\dim_\F A \le 2n - 1$.
+\end{theorem}
+
+\begin{proof}
+Polarize the product into its symmetric and skew-symmetric parts:
+\[
+x \bullet y := \tfrac{1}{2}(x \circ y + y \circ x), \qquad \omega(x,y) := \tfrac{1}{2}(x \circ y - y \circ x) = \tfrac{1}{2}[x,y],
+\]
+so that $x \circ y = x \bullet y + \omega(x,y)$. Because all twelve triple products of $x,y,z$ in $\Vzero \cap \Assoc$ are equal, $(x \bullet y) \bullet z = (x \circ y) \circ z$ is totally symmetric in $(x,y,z)$, so $(N,\bullet)$ is commutative and associative. By Lemma~\ref{lem:struct}(3), $\im(\omega) = [N,N] \subseteq \Ann(N,\circ) \subseteq \Ann(N,\bullet)$. Moreover, for all $x,y,z \in N$,
+\[
+2\omega(x \circ y, z) = (xy)z - z(xy) = 0,
+\]
+so $N^2$ lies inside the Lie center $Z_{\mathrm{Lie}}(N) := \{a \in N : \omega(a,N) = 0\}$. Let $V := N / Z_{\mathrm{Lie}}(N)$ with canonical projection $\pi : N \to V$. Then $\pi(N^2) = 0$, and $\omega$ descends uniquely to a skew-symmetric bilinear map $\bar{\omega} : V \times V \to N$ satisfying $\bar{\omega}(\pi(x),\pi(y)) = \omega(x,y)$ and $\im(\bar{\omega}) \subseteq \Ann(N,\bullet) \cap N^2$.
+
+Define $A := N \oplus V$ with multiplication and linear map $\varphi : A \to A$ given by
+\[
+(x,\bar{u}) \cdot (y,\bar{v}) := \big(x \bullet y + \bar{\omega}(\pi(x),\bar{v}) + \bar{\omega}(\pi(y),\bar{u}),\; 0\big), \qquad \varphi(x,\bar{u}) := \big(x,\; \pi(x) + \bar{u}\big).
+\]
+Commutativity of $\cdot$ is immediate. Setting $p := x \bullet y + \bar{\omega}(\pi(x),\bar{v}) + \bar{\omega}(\pi(y),\bar{u}) \in N^2 \subseteq \ker\pi$, and using $\im(\bar{\omega}) \subseteq \Ann(N,\bullet)$, we obtain
+\[
+\big((x,\bar{u})\cdot(y,\bar{v})\big)\cdot(z,\bar{w}) = (p,0)\cdot(z,\bar{w}) = (p \bullet z, 0) = \big((x \bullet y) \bullet z, 0\big),
+\]
+so associativity of $(A,\cdot)$ follows from that of $(N,\bullet)$. For the $\tfrac{1}{2}$-derivation law, since $p \in \ker\pi$ we have $\varphi((x,\bar{u})\cdot(y,\bar{v})) = (p,0)$, while skew-symmetry of $\bar{\omega}$ yields
+\begin{align*}
+\tfrac{1}{2}\big(\varphi(x,\bar{u})\cdot(y,\bar{v}) + (x,\bar{u})\cdot\varphi(y,\bar{v})\big)
+&= \tfrac{1}{2}\big(2p + \bar{\omega}(\pi(y),\pi(x)) + \bar{\omega}(\pi(x),\pi(y)),\; 0\big) = (p,0).
+\end{align*}
+(Note that $\varphi = \id_A + \nu$ with $\nu(x,\bar{u}) = (0,\pi(x))$ satisfying $\nu^2 = 0$.) Finally, $\iota(x) := (x,0)$ embeds $N$ into $A_\varphi$ since $\iota(x) \cdot \varphi(\iota(y)) = (x,0)\cdot(y,\pi(y)) = (x \bullet y + \omega(x,y), 0) = \iota(x \circ y)$.
+
+When $1 \le n < \infty$, if $N$ is commutative then $V = 0$ and $\dim A = n \le 2n - 1$; if $N$ is non-commutative then $0 \neq [N,N] \subseteq Z_{\mathrm{Lie}}(N)$, so $\dim Z_{\mathrm{Lie}}(N) \ge 1$ and $\dim A = n + \codim Z_{\mathrm{Lie}}(N) \le 2n - 1$.
+\end{proof}
+
+\begin{remark}
+Since no non-zero alternating bilinear form exists on a $1$-dimensional space, every non-commutative algebra in $\Vzero \cap \Assoc$ satisfies $\dim V \ge 2$ and $\dim Z_{\mathrm{Lie}}(N) \ge 1$, hence $n \ge 3$. The bound $2n - 1$ is sharp at $n = 3$ for the algebra $e_1 e_2 = e_3, e_2 e_1 = -e_3$, which has $\dim A = 5$.
+\end{remark}
+
+\subsection{Branch III: \texorpdfstring{$\delta \notin \{0,1\}$}{delta notin {0,1}} and \texorpdfstring{$2\delta \neq 1$}{2delta != 1} over an arbitrary field (including \texorpdfstring{$\ch\F = 2$}{char F = 2})}
+
+\begin{theorem}\label{thm:branch3}
+Let $\F$ be an arbitrary field (including $\ch\F = 2$), let $\delta \in \F \setminus \{0,1\}$ with $2\delta \neq 1$, and let $(N,\circ) \in \Wdelta$. Then $N$ embeds into $A_\varphi$ for a commutative associative $\F$-algebra $A$ with a $\delta$-derivation $\varphi$. If $\dim_\F N < \infty$ with $p = \dim(N/N^2)$, $q = \dim(N^2/N^3)$, and $r = \dim N^3$, one can choose $\dim_\F A = p^2 + 4p + 2q + 3r$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:struct}(4), $N^4 = 0$, whence $Z := N^3 \subseteq \Ann(N)$ and $N^2 \circ N^2 = 0$. Choose linear complements $N^2 = W \oplus Z$ and $N = V \oplus N^2 = V \oplus W \oplus Z$. Write the restriction of $\circ$ to $V \times V$ as $u \circ v = \beta_W(u,v) + \beta_Z(u,v)$ with $\beta_W(u,v) \in W$ and $\beta_Z(u,v) \in Z$, and define $\rho : W \times V \to Z$ by $\rho(w,u) := w \circ u$.
+
+Since $N^2 = V \circ V + V \circ N^2 + N^2 \circ V + N^2 \circ N^2 = V \circ V + Z$, projecting onto $W$ along $Z$ shows that $\im(\beta_W)$ spans $W$. For any $u,x,y \in V$, using $\beta_Z(x,y) \in \Ann(N)$ and \eqref{eq:dagger} together with total symmetry of $(xy)z$, we have
+\[
+u \circ \beta_W(x,y) = u \circ (x \circ y) = 2\delta\,(x \circ y) \circ u = 2\delta\,\rho(\beta_W(x,y), u).
+\]
+By linearity and the fact that $\im(\beta_W)$ spans $W$, it follows that $u \circ w = 2\delta\,\rho(w,u)$ for all $u \in V, w \in W$. Moreover, the trilinear map $T : V^3 \to Z$ given by $T(u,v,x) := (u \circ v) \circ x = \rho(\beta_W(u,v), x)$ is totally symmetric in $(u,v,x)$.
+
+To work uniformly in all characteristics (avoiding division by $2$), let $S^2(V) := (V \otimes_\F V)/\mathrm{span}_\F\{u \otimes v - v \otimes u\}$ be the symmetric square quotient, writing $u \odot v = v \odot u$ for the class of $u \otimes v$. Over any field $\F$ (including $\ch\F = 2$), every symmetric bilinear map on $V \times V$ factors uniquely through $S^2(V)$, and $\dim_\F S^2(V) = \binom{p+1}{2}$. Introduce isomorphic copies $V', V'' \cong V$, $S^2(V') \cong S^2(V)$, $W' \cong W$, and $Z^{**}, Z^* \cong Z$, and form the $10$-summand vector space
+\[
+A := \underbrace{V \oplus V' \oplus V''}_{m=1} \;\oplus\; \underbrace{S^2(V) \oplus W \oplus S^2(V') \oplus W'}_{m=2} \;\oplus\; \underbrace{Z^{**} \oplus Z^* \oplus Z}_{m=3},
+\]
+whose dimension when $N$ is finite-dimensional is $3p + 2\binom{p+1}{2} + 2q + 3r = p^2 + 4p + 2q + 3r$.
+
+Define a commutative multiplication $\cdot$ on $A$ by declaring the following eleven summand pairings (extended by commutativity), with all remaining pairings set to $0$:
+\begin{align*}
+u \cdot v &= u \odot v, & u \cdot v' &= \beta_W(u,v) + \beta_Z(u,v), \\
+u' \cdot v' &= u' \odot v', & u \cdot v'' &= \delta^{-1}\beta_W(u,v)' - u' \odot v', \\
+x \cdot (u \odot v) &= T(x,u,v)^{**}, & x' \cdot (u \odot v) &= T(x,u,v)^{*}, \\
+x'' \cdot (u \odot v) &= T(x,u,v), & x \cdot (u' \odot v') &= T(x,u,v), \\
+x \cdot w &= \rho(w,x)^{*}, & x' \cdot w &= \rho(w,x), \\
+x \cdot w' &= 2\delta\,\rho(w,x).
+\end{align*}
+Since $T$ is totally symmetric, all pairings out of $S^2(V)$ and $S^2(V')$ are well-defined over arbitrary $\F$. Notice that all structure coefficients lie in $\Z[\delta,\delta^{-1}]$ (with no factor of $2$ in any denominator), $A$ is bifiltered by $(m,D)$ (where $D \in \{0,1,2\}$ is the derivative order) and becomes strictly bigraded when $\beta_Z = 0$, the $m=2$ block squares to $0$, and the $m=3$ block annihilates $A$.
+
+Define a linear map $\varphi : A \to A$ by
+\begin{align*}
+\varphi(u) &= u', & \varphi(u') &= u'', & \varphi(u \odot v) &= \delta\big(\beta_W(u,v) + \beta_W(v,u) + \beta_Z(u,v) + \beta_Z(v,u)\big), \\
+\varphi(w) &= w', & \varphi(z^{**}) &= (\delta + 2\delta^2)z^*, & \varphi(z^*) &= (\delta + 2\delta^2)z,
+\end{align*}
+and $\varphi = 0$ on $V'' \oplus S^2(V') \oplus W' \oplus Z$. Because the formula for $\varphi(u \odot v)$ is symmetric in $(u,v)$, $\varphi$ is well-defined over any field (in $\ch\F = 2$, $\varphi(u \odot u) = 0$).
+
+\emph{Associativity.} Since $(m=2)\cdot(m=2) = 0$ and $(m=3) \subseteq \Ann(A)$, any triple product involving an element of $m \ge 2$ vanishes in all parenthesizations. It suffices to verify associativity on triples from $V \oplus V' \oplus V''$:
+\begin{itemize}
+    \item $(V,V,V)$: $(u \cdot v) \cdot x = T(u,v,x)^{**}$, totally symmetric in $(u,v,x)$.
+    \item $(V,V,V')$: $(u \cdot v) \cdot x' = T(u,v,x)^*$ and $(u \cdot x') \cdot v = \rho(\beta_W(u,x), v)^* = T(u,x,v)^*$.
+    \item $(V,V',V')$: $(u' \cdot v') \cdot x = T(x,u,v)$ and $(x \cdot u') \cdot v' = \rho(\beta_W(x,u), v) = T(x,u,v)$.
+    \item $(V,V,V'')$: $(u \cdot v) \cdot x'' = T(u,v,x)$, while
+    \begin{align*}
+    (u \cdot x'') \cdot v &= \big(\delta^{-1}\beta_W(u,x)' - u' \odot x'\big) \cdot v \\
+    &= \delta^{-1}\cdot 2\delta\,\rho(\beta_W(u,x), v) - T(v,u,x) = 2T(u,x,v) - T(v,u,x) = T(u,v,x),
+    \end{align*}
+    which holds identically in every characteristic (in $\ch\F = 2$, $0 - T = T$).
+    \item Every triple with total derivative order $D \ge 3$ (namely $(V',V',V')$, $(V,V',V'')$, $(V,V'',V'')$, $(V',V'',V'')$, $(V'',V'',V'')$) evaluates to $0$ in all parenthesizations.
+\end{itemize}
+Hence $(A,\cdot)$ is commutative and associative.
+
+\emph{$\delta$-derivation property.} We verify $\varphi(a \cdot b) = \delta(\varphi(a) \cdot b + a \cdot \varphi(b))$ on all summand pairs:
+\begin{itemize}
+    \item $(V,V)$: $\varphi(u \odot v) = \delta(u' \cdot v + u \cdot v')$ directly by definition (including $u=v$ in $\ch\F = 2$, where both sides vanish).
+    \item $(V,V')$: $\varphi(u \cdot v') = \varphi(\beta_W(u,v) + \beta_Z(u,v)) = \beta_W(u,v)'$, while $\delta(u' \cdot v' + u \cdot v'') = \delta(u' \odot v' + \delta^{-1}\beta_W(u,v)' - u' \odot v') = \beta_W(u,v)'$.
+    \item $(V, S^2(V))$: $\varphi(x \cdot (u \odot v)) = (\delta + 2\delta^2)T(x,u,v)^*$, while
+    \begin{align*}
+    \delta\big(x' \cdot (u \odot v) + x \cdot \varphi(u \odot v)\big)
+    &= \delta\Big(T(x,u,v)^* + \delta\big(\rho(\beta_W(u,v),x)^* + \rho(\beta_W(v,u),x)^*\big)\Big) \\
+    &= (\delta + 2\delta^2)T(x,u,v)^*.
+    \end{align*}
+    \item $(V', S^2(V))$: identical to $(V, S^2(V))$ with values in $Z$ instead of $Z^*$.
+    \item $(V, W)$: $\varphi(x \cdot w) = (\delta + 2\delta^2)\rho(w,x)$, while $\delta(x' \cdot w + x \cdot w') = \delta(\rho(w,x) + 2\delta\rho(w,x)) = (\delta + 2\delta^2)\rho(w,x)$.
+    \item On all remaining pairs---including $(V,V'')$, $(V',V')$, $(V'',S^2(V))$, $(V',W)$, $(V,S^2(V'))$, $(V,W')$, $(m=2)\times(m=2)$, and $(m=3)\times A$---both sides vanish.
+\end{itemize}
+
+\emph{Embedding.} Identifying $N = V \oplus W \oplus Z \subseteq A$, we check $a \circ_\varphi b = a \cdot \varphi(b)$ on summands:
+\begin{align*}
+u \cdot \varphi(v) &= u \cdot v' = \beta_W(u,v) + \beta_Z(u,v) = u \circ v, & w \cdot \varphi(u) &= w \cdot u' = \rho(w,u) = w \circ u, \\
+u \cdot \varphi(w) &= u \cdot w' = 2\delta\,\rho(w,u) = u \circ w,
+\end{align*}
+and all products involving $W \circ_\varphi W$ or $Z$ vanish on both sides. Thus $N \hookrightarrow A_\varphi$.
+\end{proof}
+
+\begin{remark}[Compressed Envelopes and Truncation Principle]\label{rem:compress}
+We record two dimension reductions together with the underlying truncation principle:
+\begin{enumerate}
+    \item \emph{Characteristic $\neq 2$ ($9$-summand envelope):} Writing $\beta_W = s_W + \omega_W$ into symmetric and skew-symmetric parts, one may omit $S^2(V')$ altogether and set $u' \cdot v' := \frac{1}{2\delta}s_W(u,v)'$ and $u \cdot v'' := \frac{1}{2\delta}s_W(u,v)' + \frac{1}{\delta}\omega_W(u,v)'$. Because $\rho(\omega_W(u,x),v) = \frac{1}{2}(T(u,x,v) - T(x,u,v)) = 0$, associativity and the $\delta$-derivation law persist with $\dim A = 3p + \binom{p+1}{2} + 2q + 3r$.
+    \item \emph{$2$-step nilpotent algebras ($N^3 = 0$, $4$-summand envelope):} When $Z = 0$, setting $A_4 := V \oplus V' \oplus S^2(V) \oplus N^2$ with non-zero products $u \cdot v = u \odot v$, $u \cdot v' = u \circ v$ and $\varphi(u) = u'$, $\varphi(u \odot v) = \delta(u \circ v + v \circ u)$, $\varphi(V') = \varphi(N^2) = 0$ yields $A_4^3 = 0$, $\varphi^2 = 0$, and an embedding $N \hookrightarrow (A_4)_\varphi$ of dimension $2p + \binom{p+1}{2} + q$ valid for \emph{every} $\delta \in \F$ and arbitrary characteristic.
+    \item \emph{Why derivative order $D \le 2$ suffices in Branch~III:} By Lemma~\ref{lem:transfer}, in any commutative associative $\delta$-differential algebra ($\delta \notin \{0,1\}$, $2\delta \neq 1$), every degree-$3$ product with $D \ge 1$ depends only on the total derivative order, while comparing $\varphi((xy)(zt))$ and $\varphi(x(yzt))$ gives $\delta(\delta-1)(2\delta-1)xyz\varphi(t) = 0$, annihilating all degree-$4$ products with $D \ge 1$. Consequently, truncating derivative orders at $D > 2$ preserves all differential relations needed to recover $N$.
+\end{enumerate}
+\end{remark}
+
+\section{Minimal Counterexamples and Low-Dimensional Audit}\label{sec:lowdim}
+
+\begin{proof}[Proof of Corollary~\ref{cor:open}]
+(1) Follows directly from Theorem~\ref{thm:main} (Branch~I).
+
+(2) For $\delta = 1/2$ ($\ch\F \neq 2$), every $1$-dimensional algebra is commutative and associative, hence special. In dimension $2$, the algebra $\mathbf{N}_{04}$ with sole non-zero basis product $e_1 \circ e_2 = e_2$ (\cite[Example~4]{Kay26}) satisfies $(xy)z = 0$ identically and $x(yz) = y(xz)$ (only $e_1(e_1 e_2) = e_2 \neq 0$), so $\mathbf{N}_{04} \in \Vzero$, yet $e_1(e_1 e_2) = e_2 \neq 0 = (e_1 e_1)e_2$, violating \eqref{eq:dagger}.
+
+(3) For $\delta \notin \{0,1\}$ with $2\delta \neq 1$, no $2$-dimensional counterexample exists: if an algebra $N$ satisfies $N^4 = 0$ and $N^3 \neq 0$, then the chain $N \supsetneq N^2 \supsetneq N^3 \supsetneq N^4 = 0$ is strictly descending (as $N^2 = N \implies N^4 = N$ and $N^3 = N^2 \implies N^4 = N^3$), forcing $\dim_\F N \ge 3$. Thus every $2$-dimensional algebra with $N^4 = 0$ satisfies $N^3 = 0$, hence \eqref{eq:dagger} trivially. In dimension $3$, the commutative associative algebra $A_{06} \cong t\F[t]/(t^4)$ ($e_1^2 = e_2, e_1 e_2 = e_2 e_1 = e_3$) satisfies $A_{06}^4 = 0$ and is $\delta$-Novikov for all $\delta$, yet $e_1(e_1 e_1) - 2\delta(e_1 e_1)e_1 = (1 - 2\delta)e_3 \neq 0$. Likewise, the non-commutative family $G_{03}^\alpha$ ($e_1^2 = e_2, e_1 e_2 = (\alpha+1)e_3, e_2 e_1 = (\alpha-1)e_3$) satisfies $(G_{03}^\alpha)^4 = 0$ for all $\alpha \in \F$, while \eqref{eq:dagger} holds at $(e_1,e_1,e_1)$ if and only if $\alpha + 1 = 2\delta(\alpha - 1)$, i.e., $\alpha = \frac{2\delta+1}{2\delta-1}$ (for $\ch\F \neq 2$; in $\ch\F = 2$, \eqref{eq:dagger} reduces to $\alpha = 1$, where $(G_{03}^1)^3 = 0$).
+\end{proof}
+
+In dimension $3$, every complex $\delta$-Novikov algebra satisfying $N^4 = 0$ happens to satisfy $(xy)z = (yx)z$. The following $4$-dimensional example demonstrates that $N^4 = 0$ does not in general force left $2$-commutativity.
+
+\begin{example}[$4$-Dimensional Independence Counterexample]\label{ex:4d}
+Over any field $\F$ and any $\delta \in \F \setminus \{0,1\}$, define a $4$-dimensional algebra $M_\delta$ with basis $\{e_1,e_2,e_3,e_4\}$ and non-zero products
+\[
+e_2 \circ e_1 = e_3, \qquad e_3 \circ e_1 = e_4, \qquad e_1 \circ e_3 = -\delta e_4.
+\]
+The only non-zero triple products are $(e_2 e_1)e_1 = e_4$ and $e_1(e_2 e_1) = -\delta e_4$. Right-commutativity \eqref{eq:rc} is trivial on $(2,1,1)$, and \eqref{eq:dls} holds since both sides equal $\delta e_4$ at $(2,1,1)$ and $(1,2,1)$ and $0$ elsewhere. Clearly $M_\delta^4 = 0$. However, $(e_2 e_1)e_1 = e_4 \neq 0 = (e_1 e_2)e_1$, and evaluating \eqref{eq:dagger} at $(e_1,e_2,e_1)$ yields $e_1(e_2 e_1) - 2\delta(e_1 e_2)e_1 = -\delta e_4 \neq 0$ in \emph{every} characteristic.
+\end{example}
+
+Applying Theorem~\ref{thm:main} to the complete algebraic classification of complex $3$-dimensional $\delta$-Novikov algebras ($\delta \notin \{0,1\}$) by Abdelwahab, Kaygorodov, and Lubkov \cite[Proposition~5, Theorem~A1, Theorem~A2]{AKL26b} yields Table~\ref{tab:3d-audit}.
+
+\begin{theorem}[Complete $3$-Dimensional Complex Audit for $\delta \notin \{0,1\}$]\label{thm:3d-audit}
+Among all complex $3$-dimensional $\delta$-Novikov algebras in \cite{AKL26b}, the differentially special algebras and the counterexamples to \cite[Theorem~10]{Kay26} are classified exactly by Table~\ref{tab:3d-audit}.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Embeddability audit of all complex $3$-dimensional $\delta$-Novikov algebras ($\delta \notin \{0,1\}$) from \cite{AKL26b}.}\label{tab:3d-audit}
+\renewcommand{\arraystretch}{1.2}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Regime & Algebras / families in \cite{AKL26b} & Thm.~10 \cite{Kay26} & Differentially special \eqref{eq:dagger} \\
+\midrule
+$\delta \notin \{0,\tfrac{1}{2},\pm 1\}$ & $A_{04}, A_{05}, G_{01}, G_{02}^\alpha$ & Yes ($N^4=0$) & Yes ($N^3 = 0$) \\
+$\delta \notin \{0,\tfrac{1}{2},\pm 1\}$ & $A_{06}$ & Yes ($N^4=0$) & \textbf{No} (new 3D counterexample) \\
+$\delta \notin \{0,\tfrac{1}{2},\pm 1\}$ & $G_{03}^\alpha$ & Yes ($N^4=0$) & \textbf{Iff $\alpha = \frac{2\delta+1}{2\delta-1}$} (else counterexample) \\
+$\delta \notin \{0,\tfrac{1}{2},\pm 1\}$ & $A_{01}$--$A_{03}, A_{07}$--$A_{11}, G_{04}$--$G_{12}^\delta$ & No ($N^4\neq 0$) & No \\
+\midrule
+$\delta = -1$ & $A_{04}, A_{05}, N_{01}, N_{02}^\alpha$ & Yes ($N^4=0$) & Yes ($N^3 = 0$) \\
+$\delta = -1$ & $A_{06}$ & Yes ($N^4=0$) & \textbf{No} (new 3D counterexample) \\
+$\delta = -1$ & $N_{03}^\alpha$ & Yes ($N^4=0$) & \textbf{Iff $\alpha = 1/3$} (else counterexample) \\
+$\delta = -1$ & $A_{01}$--$A_{03}, A_{07}$--$A_{11}, N_{04}$--$N_{16}$ & No ($N^4\neq 0$) & No \\
+\midrule
+$\delta = 1/2$ & $A_{01}$--$A_{11}, G_{01}, G_{02}^\alpha$ & Yes ($\in \Vzero$) & Yes ($\in \Vzero \cap \Assoc$) \\
+$\delta = 1/2$ & $G_{03}^\alpha, G_{04}, G_{05}^\alpha, G_{07}, G_{08}$ & Yes ($\in \Vzero$) & \textbf{No} (5 non-associative families) \\
+$\delta = 1/2$ & $G_{06}^{1/2}, G_{09}^{1/2}$--$G_{12}^{1/2}$ & No ($\notin \Vzero$) & No \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}
+For $\delta = 0$, the complete algebraic classification of complex $3$-dimensional bicommutative algebras is given in \cite[Theorem~A4]{AKL26a}. By Theorem~\ref{thm:main}, screening that list reduces purely to checking $x(yz) = 0$; each surviving algebra admits an explicit finite-dimensional $0$-differential envelope of dimension at most $5$ via Theorem~\ref{thm:branch1}.
+\end{remark}
+
+\section{Operadic Koszulity and Quadratic Duals}\label{sec:operad}
+
+We follow the conventions of \cite{LV12,DK10,BD16} for binary quadratic symmetric operads $\mathcal{P} = \mathcal{P}(E, R)$ generated by a binary non-symmetric operation $m(x_1,x_2) = x_1 x_2$ (so $E = \F m \oplus \F o$ with $o(x_1,x_2) = x_2 x_1$). Recall that a binary shuffle tree of arity $n$ has leaves labeled $1,\dots,n$ such that at every internal vertex the minimal leaf label of the left subtree is strictly smaller than that of the right subtree. Under the path-lexicographic order \texttt{pathlex} of Dotsenko--Khoroshkin \cite{DK10}, each leaf $i$ receives the word $w_i(T)$ of vertex labels along the path from the root to $i$; words are ordered by \texttt{deglex} (shorter word $<$ longer word, then lexicographically according to a chosen ordering of the basis of $E$), and two trees of arity $n$ are compared lexicographically on $(w_1(T),\dots,w_n(T))$.
+
+\begin{proposition}[Hilbert Series and Koszul Duals]\label{prop:dual}
+Let $\ch\F = 0$ and $\delta \in \F \setminus \{1\}$. The dimensions $\dim \Spec_\delta(n)$, exponential Hilbert series $f_{\Spec_\delta}(t) = \sum_{n \ge 1} \frac{\dim \Spec_\delta(n)}{n!} t^n$, and Koszul dual operads $\Spec_\delta^!$ are given in Table~\ref{tab:operads}.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\caption{Invariants and Koszul duals of $\Spec_\delta$ ($\delta \neq 1$, $\ch\F = 0$).}\label{tab:operads}
+\renewcommand{\arraystretch}{1.25}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Operad & $\dim \mathcal{P}(n)$ & $f_{\mathcal{P}}(t)$ & Koszul dual $\mathcal{P}^!$ (defining identity) & $\dim \mathcal{P}^!(n)$ ($n=1\dots 6$) \\
+\midrule
+$\Spec_0$ & $n$ & $te^t$ & $\NAP^{\mathrm{op}}$: $(xy)z = (xz)y$ & $1, 2, 9, 64, 625, 7776$ ($n^{n-1}$) \\
+$\Spec_{1/2}$ & $1,2,1,1,\dots$ & $e^t - 1 + \frac{t^2}{2}$ & $\LieAdm$: $\sum_{\sigma \in S_3} \sgn(\sigma)(x_{\sigma(1)}, x_{\sigma(2)}, x_{\sigma(3)}) = 0$ & $1, 2, 11, 101, 1299, 21484$ \\
+$\Spec_\delta$ & $1,2,1,0,0,\dots$ & $t + t^2 + \frac{t^3}{6}$ & $\sum_{\sigma \in S_3}\sgn(\sigma)\big((x_{\sigma(1)}x_{\sigma(2)})x_{\sigma(3)} - 2\delta x_{\sigma(1)}(x_{\sigma(2)}x_{\sigma(3)})\big)=0$ & $1, 2, 11, 100, 1270, 20720$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{proof}
+For $\Spec_0$, every monomial with a right factor of degree $\ge 2$ vanishes by $x(yz) = 0$, while right-commutativity freely permutes the $n-1$ right arguments of a left-normed product; hence $\dim \Spec_0(n) = n$ and $f_{\Spec_0}(t) = te^t$. For $\Spec_{1/2}$, all products of arity $n \ge 3$ collapse to a single totally symmetric $n$-ary operation, giving $\dim \Spec_{1/2}(n) = 1$ ($n \ge 3$) and $f_{\Spec_{1/2}}(t) = e^t - 1 + \frac{t^2}{2}$. For general $\Spec_\delta$, Lemma~\ref{lem:struct}(4) gives $\dim \Spec_\delta(3) = 1$ and $\Spec_\delta(n) = 0$ for $n \ge 4$, so $f_{\Spec_\delta}(t) = t + t^2 + \frac{t^3}{6}$.
+
+Under the standard Koszul duality pairing on $\mathcal{F}(E)(3)$ with $\langle \sigma_L, \tau_L \rangle = \sgn(\sigma)\delta_{\sigma,\tau}$ and $\langle \sigma_R, \tau_R \rangle = -\sgn(\sigma)\delta_{\sigma,\tau}$ (where $\sigma_L = (x_{\sigma(1)}x_{\sigma(2)})x_{\sigma(3)}$ and $\sigma_R = x_{\sigma(1)}(x_{\sigma(2)}x_{\sigma(3)})$), direct computation of $R^\perp$ gives:
+\begin{itemize}
+    \item $R_{\Spec_0}^\perp = \mathrm{span}\{\sigma_L - (\sigma(23))_L\}$, which is the right-commutative operad $\NAP^{\mathrm{op}}$ \cite{Liv06};
+    \item $R_{\Spec_{1/2}}^\perp = \F \cdot \sum_{\sigma \in S_3} \sgn(\sigma)(\sigma_L - \sigma_R)$, which is $\LieAdm$ \cite{BD23};
+    \item for $\Spec_\delta$ ($\delta \notin \{0,1/2,1\}$), $R_{\Spec_\delta}$ is $11$-dimensional, spanned by $\sigma_L - \id_L$ and $\sigma_R - 2\delta\,\id_L$. Orthogonality to $\sigma_L - \id_L$ and $\sigma_R - 2\delta\,\id_L$ forces a dual element $v = \sum a_\sigma \sigma_L + \sum b_\sigma \sigma_R$ to satisfy $a_\sigma = \sgn(\sigma)a_{\id}$ and $b_\sigma = -2\delta\sgn(\sigma)a_{\id}$, yielding the single identity in Table~\ref{tab:operads} (which, using Kaygorodov's $\gamma$-associator $(x,y,z)_\gamma = \gamma(xy)z - x(yz)$, is the $(2\delta)^{-1}$-Lie-admissible operad).
+\end{itemize}
+Once Koszulity is established in Theorem~\ref{thm:koszul}, the dual dimensions follow from Ginzburg--Kapranov's functional equation $f_{\mathcal{P}}(-f_{\mathcal{P}^!}(-t)) = t$ \cite{LV12}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:koszul}]
+By the Dotsenko--Khoroshkin criterion \cite{DK10} (see also \cite{BD16}), a binary quadratic operad $\mathcal{P} = \mathcal{P}(E, R)$ has a quadratic shuffle Gr\"obner basis (and hence is Koszul in characteristic $0$) if, for some basis of $E$ and admissible monomial order on shuffle trees, the number of arity-$4$ shuffle trees that are normal modulo $\LT(R)$ equals $\dim \mathcal{P}(4)$. Since all relations are quadratic, every critical overlap occurs in arity $4$. We verify this uniformly under \texttt{pathlex} in all three regimes.
+
+\emph{Case 1: Branch~III ($\delta \notin \{0,1\}$, $2\delta \neq 1$, arbitrary $\ch\F$).}
+Switch to the commutator-adapted basis of $E$ (invertible over $\Z$):
+\[
+e_0(x,y) := xy - yx, \qquad e_1(x,y) := xy,
+\]
+ordered by $e_0 < e_1$. Set $K := 2\delta \neq 1$ and $T := (x_1 x_2)x_3 \in \Spec_\delta(3)$. Evaluate all $12$ arity-$3$ shuffle trees in $\Spec_\delta(3)$:
+\begin{itemize}
+    \item All $6$ trees with inner vertex $e_0$ vanish, since $(ab-ba)c = T-T = 0$ and $c(ab-ba) = KT-KT = 0$.
+    \item Among the $6$ trees with inner vertex $e_1$, the four left-combs evaluate to $e_1(e_1(\cdot,\cdot),\cdot) \mapsto T$ and $e_0(e_1(\cdot,\cdot),\cdot) \mapsto (1-K)T$, while the two right-combs evaluate to $e_0(1, e_1(2,3)) \mapsto (K-1)T \neq 0$ and $e_1(1, e_1(2,3)) \mapsto KT$.
+\end{itemize}
+Under \texttt{pathlex}, leaf $1$ has path length $1$ in every right-comb and path length $2$ in every left-comb; hence all right-combs precede all left-combs. Because $e_0(1, e_0(2,3)) \in R_3$ and $e_0 < e_1$, the unique minimal non-zero arity-$3$ shuffle tree is
+\[
+T_{\min} := e_0\big(1,\; e_1(2,3)\big),
+\]
+whose value is $(K - 1)T \neq 0$ in every characteristic (in $\ch\F = 2$, $K = 0$ and $K-1 = 1 \neq 0$). Consequently, $\LT(R_3)$ consists of all $11$ arity-$3$ shuffle trees other than $T_{\min}$.
+
+Suppose for contradiction that a $4$-ary shuffle tree $\tau$ is normal modulo $\LT(R_3)$. Then every arity-$3$ shuffle divisor of $\tau$ must equal $T_{\min}$:
+\begin{itemize}
+    \item If $\tau$ is \emph{balanced} (root $r$ with two cherry children $C_L, C_R$), contracting the right cherry $C_R$ to its minimal leaf produces a left-comb arity-$3$ divisor, impossible since $T_{\min}$ is a right-comb.
+    \item If $\tau$ is \emph{left-skew} (root $r$ with a $3$-leaf left subtree $\sigma$ and a single right leaf), contracting the unique cherry of $\sigma$ yields a left-comb divisor, again impossible.
+    \item If $\tau$ is \emph{right-skew} ($\tau = r(1, \sigma)$ with a $3$-leaf right subtree $\sigma$ on $\{2,3,4\}$), then $\sigma$ itself is an arity-$3$ divisor equal to $T_{\min}$, forcing its root label to be $e_0$; on the other hand, contracting the unique cherry of $\sigma$ yields the right-comb divisor $r(1, \mathrm{root}(\sigma)(2,3))$, which must also equal $T_{\min}$, forcing the same vertex label $\mathrm{root}(\sigma)$ to be $e_1$---a contradiction.
+\end{itemize}
+Thus there are $0 = \dim \Spec_\delta(4)$ normal $4$-ary shuffle trees, proving that $R_3$ is a quadratic shuffle Gr\"obner basis.
+
+\emph{Case 2: Branch~II ($2\delta = 1$, $\ch\F \neq 2$).}
+In the original basis $\{m,o\}$ with $m < o$, all $12$ arity-$3$ shuffle trees evaluate to $T$. Under \texttt{pathlex}, the unique minimal arity-$3$ tree is $m(1, m(2,3))$. By the same topology check as in Case~1, neither balanced nor left-skew $4$-ary trees can be normal, and the sole normal right-skew $4$-ary tree is $m(1, m(2, m(3,4)))$, matching $\dim \Spec_{1/2}(4) = 1$. (This recovers the Koszulity of $\LieAdm^!$ \cite{BD23}.)
+
+\emph{Case 3: Branch~I ($\delta = 0$, arbitrary $\ch\F$).}
+In the original basis $\{m,o\}$ with $m < o$, evaluating all $12$ arity-$3$ shuffle trees in $\Spec_0(3) = \mathrm{span}\{(x_1 x_2)x_3, (x_2 x_1)x_3, (x_3 x_1)x_2\}$ shows that the three minimal representatives under \texttt{pathlex} are
+\[
+N_1 = o(1, m(2,3)), \qquad N_2 = o(1, o(2,3)), \qquad N_3 = m(m(1,3), 2)
+\]
+(noting that $m(m(1,3),2)$ has path tuple $(mm, m, mm) < (mm, mm, m)$ of $m(m(1,2),3)$). Checking all $4$-ary topologies for divisors in $\{N_1,N_2,N_3\}$:
+\begin{itemize}
+    \item \emph{Balanced:} the left-comb divisor forces the root to be $m$ (matching $N_3$), whereupon the right-comb divisor also has root $m$, contradicting $N_1, N_2$.
+    \item \emph{Left-skew} $r(\sigma, k)$: the left-comb divisor forces $r = m$ and $\mathrm{root}(\sigma) = m$, hence $\sigma = m(m(1,c), b)$ with $b < c$; contracting cherry $(1,c)$ gives $m(m(1,b), k)$, forcing $k < b < c$, which uniquely selects $(k,b,c) = (2,3,4)$, yielding the single normal tree $m(m(m(1,4),3),2)$.
+    \item \emph{Right-skew} $r(1, \sigma)$: contracting the cherry of $\sigma$ forces $r = o$ with no restriction on $\mathrm{root}(\sigma) \in \{m,o\}$, while $\sigma$ ranges freely over the three relabeled normal trees $\{N_1, N_2, N_3\}$ on $\{2,3,4\}$, yielding $3$ normal trees.
+\end{itemize}
+In total there are $1 + 3 = 4 = \dim \Spec_0(4)$ normal $4$-ary shuffle trees, giving a quadratic shuffle Gr\"obner basis. (This recovers the Koszulity of $(\NAP^{\mathrm{op}})^!$ \cite{Liv06}.)
+\end{proof}
+
+\section{Right \texorpdfstring{$\delta$}{delta}-Novikov Algebras and Open Directions}\label{sec:right}
+
+Passing to the opposite algebra $x \circ^{\mathrm{op}} y := y \circ x$ exchanges left and right $\delta$-Novikov algebras and replaces $x \circ_\varphi y = x\varphi(y)$ by $x \circ_\varphi^{\mathrm{op}} y = \varphi(x)y$. Consequently, Theorem~\ref{thm:main}, Corollary~\ref{cor:open}, and Theorem~\ref{thm:koszul} dualize immediately: for $\delta \in \F \setminus \{1\}$, a right $\delta$-Novikov algebra embeds into a commutative associative $\delta$-differential algebra via $x \circ y = \varphi(x)y$ if and only if
+\[
+(x \circ y) \circ z = 2\delta\,x \circ (y \circ z).
+\]
+
+Two natural directions remain open. First, dropping commutativity of the enveloping associative algebra $A$ (studying embeddings into \emph{non-commutative} associative algebras with a $\delta$-derivation) breaks Lemma~\ref{lem:transfer} and may enlarge the class of special $\delta$-Novikov algebras significantly. Second, characterizing which $\delta$-Novikov--Poisson algebras \cite{Kay26} arise from commutative associative $\delta$-differential algebras equipped with a compatible associative product merits investigation, alongside the differential specialness problem for the sister variety of $\delta$-mock-Novikov algebras \cite{RN26}.
+
+\section*{Use of generative AI}
+
+Generative AI tools were used to assist with literature cross-checking, computational script drafting, Lean~4 formalization boilerplate, and \LaTeX{} typesetting. The author independently verified all mathematical proofs, formalizations, computational outputs, and references, and takes full responsibility for the content of this paper.
+
+\begin{thebibliography}{11}
+
+\bibitem{AKL26a}
+H.~Abdelwahab, I.~Kaygorodov, and R.~Lubkov,
+\emph{The algebraic and geometric classification of derived Jordan and bicommutative algebras},
+arXiv:2601.22110 (2026).
+
+\bibitem{AKL26b}
+H.~Abdelwahab, I.~Kaygorodov, and R.~Lubkov,
+\emph{The algebraic and geometric classification of $\delta$-Novikov algebras},
+arXiv:2603.25079 (2026).
+
+\bibitem{BCZ17}
+L.~A.~Bokut, Y.~Chen, and Z.~Zhang,
+\emph{Gr\"obner--Shirshov bases method for Gelfand--Dorfman--Novikov algebras},
+J. Algebra Appl. \textbf{16} (2017), no.~1, 1750001, 22~pp.
+
+\bibitem{BD16}
+M.~R.~Bremner and V.~Dotsenko,
+\emph{Algebraic Operads: An Algorithmic Companion},
+Chapman and Hall/CRC, Boca Raton, FL, 2016.
+
+\bibitem{BD23}
+M.~Bremner and V.~Dotsenko,
+\emph{Associator dependent algebras and Koszul duality},
+Ann. Mat. Pura Appl. (4) \textbf{202} (2023), 1233--1254.
+
+\bibitem{DK10}
+V.~Dotsenko and A.~Khoroshkin,
+\emph{Gr\"obner bases for operads},
+Duke Math. J. \textbf{153} (2010), no.~2, 363--396.
+
+\bibitem{Jac44}
+N.~Jacobson,
+\emph{Schur's theorems on commutative matrices},
+Bull. Amer. Math. Soc. \textbf{50} (1944), 431--436.
+
+\bibitem{Kay26}
+I.~Kaygorodov,
+\emph{$\delta$-Novikov and $\delta$-Novikov--Poisson algebras},
+arXiv:2505.08043v3 (2026).
+
+\bibitem{Liv06}
+M.~Livernet,
+\emph{A rigidity theorem for pre-Lie algebras},
+J. Pure Appl. Algebra \textbf{207} (2006), no.~1, 1--18.
+
+\bibitem{LV12}
+J.-L.~Loday and B.~Vallette,
+\emph{Algebraic Operads},
+Grundlehren Math. Wiss., vol.~346, Springer, Heidelberg, 2012.
+
+\bibitem{RN26}
+J.~Ruan and Z.~Normatov,
+\emph{$\delta$-Mock-Novikov algebras: structural theory, operad and Poisson-type constructions},
+arXiv:2609.06913 (2026).
+
+\end{thebibliography}
+
+\end{document}
